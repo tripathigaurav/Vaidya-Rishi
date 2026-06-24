@@ -8,11 +8,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Vaidya Rishi — Premium Black Alkaline Water | 70+ Minerals | pH 8+</title>
   <meta name="description" content="Experience premium hydration with Vaidya Rishi Black Alkaline Water. Enriched with 70+ minerals, 8+ pH, zero calories. India's finest black water brand.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://vaidyarishi.com/">
   <meta property="og:title" content="Vaidya Rishi — Premium Black Alkaline Water">
-  <meta property="og:description" content="Experience premium hydration with Vaidya Rishi Black Alkaline Water. Enriched with 70+ minerals, 8+ pH, zero calories.">
-  <meta property="og:image" content="hero-bg.jpg">
+  <meta property="og:description" content="70+ minerals. 8+ pH. Zero calories. India's finest black alkaline water.">
+  <meta property="og:image" content="https://vaidyarishi.com/hero-bg.jpg">
+  <meta property="og:url" content="https://vaidyarishi.com">
   <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vaidya Rishi — Premium Black Alkaline Water">
+  <meta name="twitter:description" content="70+ minerals. 8+ pH. Zero calories. India's finest black alkaline water.">
+  <meta name="twitter:image" content="https://vaidyarishi.com/hero-bg.jpg">
   <link rel="preload" href="hero-bg.jpg" as="image">
+  <link rel="preload" href="bottle-hq.png" as="image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C16 3 10 14 10 20a6 6 0 0012 0c0-6-6-17-6-17z' fill='%232D6A2E'/%3E%3C/svg%3E">
   <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Vaidya%20Rishi%22%2C%22short_name%22%3A%22VR%22%2C%22theme_color%22%3A%22%230A0A0A%22%2C%22background_color%22%3A%22%230A0A0A%22%2C%22display%22%3A%22standalone%22%7D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -62,9 +70,9 @@
       --white-muted: #AAAAAA;
       --white-dim: #666666;
       --whatsapp-green: #25D366;
-      --font-display: 'Playfair Display', serif;
-      --font-body: 'Inter', sans-serif;
-      --font-accent: 'Space Grotesk', sans-serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+      --font-accent: 'Space Grotesk', Consolas, monospace;
       --hero-title: clamp(3rem, 8vw, 8rem);
       --section-title: clamp(2rem, 5vw, 4.5rem);
       --subtitle: clamp(1rem, 2vw, 1.5rem);
@@ -75,26 +83,43 @@
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+    section[id] { scroll-margin-top: 80px; }
     body { font-family: var(--font-body); background: var(--black-deep); color: var(--white); overflow-x: hidden; -webkit-tap-highlight-color: transparent; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
     img { max-width: 100%; display: block; }
     a { text-decoration: none; color: inherit; -webkit-touch-callout: none; }
     button { border: none; background: none; cursor: pointer; font: inherit; color: inherit; touch-action: manipulation; }
 
+    /* === SKIP LINK === */
+    .skip-link { position: absolute; top: -100%; left: 16px; background: var(--gold); color: var(--black-deep); padding: 12px 24px; font-family: var(--font-accent); font-size: 0.85rem; font-weight: 700; z-index: 10000; border-radius: 0 0 8px 8px; transition: top 0.2s; }
+    .skip-link:focus { top: 0; }
+
+    /* === FOCUS STYLES === */
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+    /* === REDUCED MOTION === */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .marquee-track { animation: none !important; }
+      .mineral-scroll-track { animation: none !important; }
+      .preloader { display: none !important; }
+    }
+
     /* === REUSABLE === */
     .section-label { font-family: var(--font-accent); text-transform: uppercase; letter-spacing: 5px; color: var(--green-light); font-size: var(--small); margin-bottom: 20px; display: block; }
-    .section-header { text-align: center; margin-bottom: 60px; }
+    .section-header { text-align: center; margin-bottom: 40px; }
     .section-header h2 { font-family: var(--font-display); font-size: var(--section-title); line-height: 1.1; }
-    .gold-divider { width: 60px; height: 1px; background: var(--gold); margin: 60px auto; }
+    .gold-divider { width: 60px; height: 1px; background: var(--gold); margin: 30px auto; }
 
     /* === PRELOADER === */
-    .preloader { position: fixed; inset: 0; background: var(--black-deep); z-index: 9999; display: flex; align-items: center; justify-content: center; transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1); }
+    .preloader { position: fixed; inset: 0; background: var(--black-deep); z-index: 9999; display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1); }
     .preloader.done { transform: translateY(-100%); }
-    .preloader-content { display: flex; flex-direction: column; align-items: center; position: relative; }
-    .preloader-glow { width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(45,106,46,0.15) 0%, transparent 70%); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: glowPulse 2s ease-in-out infinite; }
-    .preloader-droplet { width: 60px; height: 80px; position: relative; z-index: 1; }
-    .preloader-droplet path { stroke: var(--green-neon); fill: none; stroke-width: 2; stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawDroplet 1.5s ease forwards; }
-    .preloader-text { margin-top: 30px; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 8px; color: white; display: flex; }
-    .preloader-text span { opacity: 0; animation: fadeInLetter 0.4s forwards; }
+    .preloader-content { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; gap: 20px; }
+    .preloader-glow { width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(45,106,46,0.15) 0%, transparent 70%); position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); animation: glowPulse 2s ease-in-out infinite; }
+    .preloader-droplet { width: 60px; height: 80px; position: relative; z-index: 1; overflow: visible; }
+    .preloader-droplet path { stroke: var(--green-neon); fill: none; stroke-width: 2; stroke-dasharray: 200; stroke-dashoffset: 200; animation: drawDroplet 0.8s ease forwards; }
+    .preloader-text { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 8px; color: white; display: flex; }
+    .preloader-text span { opacity: 0; animation: fadeInLetter 0.25s forwards; }
 
     /* === NAVBAR === */
     .navbar { position: fixed; top: 0; width: 100%; z-index: 1000; padding: 20px 40px; transition: all 0.3s ease; }
@@ -106,21 +131,21 @@
     .nav-links a::after { content: ''; display: block; height: 1px; background: var(--gold); transform: scaleX(0); transform-origin: center; transition: transform 0.3s; }
     .nav-links a:hover { color: var(--white); }
     .nav-links a:hover::after { transform: scaleX(1); }
-    .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 5px; z-index: 1001; }
+    .hamburger { display: flex; flex-direction: column; gap: 5px; padding: 5px; z-index: 1002; }
     .hamburger span { width: 24px; height: 2px; background: white; transition: all 0.3s; display: block; }
     .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
     .hamburger.active span:nth-child(2) { opacity: 0; }
     .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
-    .mobile-nav-overlay { position: fixed; inset: 0; background: var(--black-deep); opacity: 0; pointer-events: none; transition: opacity 0.4s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; z-index: 999; }
+    .mobile-nav-overlay { position: fixed; inset: 0; background: var(--black-deep); opacity: 0; pointer-events: none; transition: opacity 0.4s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; z-index: 1001; }
     .mobile-nav-overlay.active { opacity: 1; pointer-events: all; }
     .mobile-nav-overlay a { font-size: 1.5rem; letter-spacing: 4px; text-transform: uppercase; color: var(--white-muted); transition: color 0.3s; }
     .mobile-nav-overlay a:hover { color: var(--white); }
 
     /* === HERO === */
     .hero { height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; background: url('hero-bg.jpg') center/cover no-repeat; }
-    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.6) 40%, rgba(10,10,10,0.2) 70%, rgba(10,10,10,0.4) 100%); }
-    .hero-cursor-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+    .hero-bg { position: absolute; inset: 0; background: url('hero-bg.jpg') center/cover no-repeat; z-index: 0; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to right, rgba(10,10,10,0.85) 0%, rgba(10,10,10,0.6) 40%, rgba(10,10,10,0.2) 70%, rgba(10,10,10,0.4) 100%); z-index: 1; }
+    .hero-cursor-glow { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s; z-index: 3; }
     .hero-content { position: relative; z-index: 2; padding: 0 60px; max-width: 55%; }
     .hero-pretitle { font-family: var(--font-body); text-transform: uppercase; letter-spacing: 4px; color: var(--gold); font-size: var(--small); margin-bottom: 20px; }
     .hero-title-line { display: block; font-family: var(--font-display); font-size: var(--hero-title); font-weight: 700; line-height: 1.05; }
@@ -143,67 +168,71 @@
     .diamond { color: var(--gold); }
 
     /* === ABOUT === */
-    .about-section { padding: 120px 20px; }
-    .about-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 60px; }
-    .about-left h2 { font-family: var(--font-display); font-size: var(--section-title); line-height: 1.1; margin-bottom: 30px; }
-    .about-left p { font-size: var(--body); color: var(--white-muted); line-height: 1.8; max-width: 450px; }
-    .cert-badges { display: flex; gap: 15px; margin-top: 30px; }
-    .cert-badge { width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--gold); background: rgba(200,168,78,0.05); display: flex; align-items: center; justify-content: center; font-size: 0.65rem; color: var(--white-dim); font-family: var(--font-accent); transition: all 0.3s; }
-    .cert-badge:hover { border-color: var(--gold-light); box-shadow: 0 0 15px rgba(200,168,78,0.2); }
-    .about-right { text-align: center; }
-    .about-logo { max-width: 420px; margin: 0 auto; filter: drop-shadow(0 0 60px rgba(45,106,46,0.3)); animation: breathe 4s ease-in-out infinite; }
-    .decorative-lines { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 30px; }
-    .deco-line { height: 1px; background: var(--gold); }
+    .about-section { padding: 80px 20px; }
+    .about-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr; gap: 40px; }
+    .story-sanskrit { font-family: var(--font-display); font-style: italic; font-size: var(--subtitle); color: var(--gold); margin-bottom: 16px; line-height: 1.6; }
+    .about-left h2 { font-family: var(--font-display); font-size: var(--section-title); line-height: 1.1; margin-bottom: 20px; }
+    .about-left p { font-size: var(--body); color: var(--white-muted); line-height: 1.8; }
+    .cert-badges { display: flex; gap: 15px; margin-top: 24px; }
+    .about-video { border-radius: 12px; overflow: hidden; aspect-ratio: 16/9; border: 1px solid rgba(255,255,255,0.08); }
+    .about-video iframe { width: 100%; height: 100%; display: block; }
+    .about-right { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+    .about-logo { width: 180px; height: auto; object-fit: contain; filter: drop-shadow(0 0 16px rgba(200,168,78,0.3)); }
+    .cert-badge { width: 70px; height: 70px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(200,168,78,0.08); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; color: var(--gold); font-family: var(--font-accent); letter-spacing: 1px; transition: all 0.3s; box-shadow: 0 0 12px rgba(200,168,78,0.1); }
+    .cert-badge:hover { border-color: var(--gold-light); box-shadow: 0 0 20px rgba(200,168,78,0.3); transform: scale(1.05); }
 
     /* === SCIENCE === */
-    .science-section { min-height: 100vh; padding: 100px 20px; background: var(--black-deep); }
-    .ph-scale-container { max-width: 900px; margin: 80px auto 0; position: relative; }
+    .science-section { padding: 80px 20px; background: var(--black-deep); }
+    .ph-scale-container { max-width: 900px; margin: 50px auto 0; position: relative; padding-top: 80px; }
     .ph-bar { height: 6px; border-radius: 3px; background: linear-gradient(to right, #ff4444, #ff8844, #ffff44, #88ff44, #44ff44, #44ffaa, #44aaff, #4444ff); position: relative; }
-    .ph-numbers { display: flex; justify-content: space-between; margin-top: 10px; }
+    .ph-numbers { display: flex; justify-content: space-between; margin-top: 12px; }
     .ph-numbers span { font-family: var(--font-accent); font-size: var(--small); color: var(--white-dim); }
-    .ph-marker { position: absolute; top: -60px; transform: translateX(-50%); text-align: center; }
+    .ph-marker { position: absolute; top: -70px; transform: translateX(-50%); text-align: center; }
     .ph-marker.regular { left: 50%; }
-    .ph-marker.vaidya { left: 50%; }
+    .ph-marker.vaidya { left: 60.7%; }
     .marker-line { width: 2px; height: 50px; background: var(--green-neon); margin: 0 auto; }
     .marker-circle { width: 12px; height: 12px; border-radius: 50%; background: var(--green-neon); margin: -6px auto 0; animation: markerPulse 2s infinite; }
     .marker-top { display: block; font-family: var(--font-accent); font-weight: 700; color: var(--green-neon); font-size: 0.9rem; margin-bottom: 8px; }
     .marker-bottom { display: block; font-family: var(--font-accent); color: var(--gold); font-size: 0.7rem; margin-top: 10px; letter-spacing: 2px; }
-    .regular-label { font-family: var(--font-accent); font-size: 0.7rem; color: var(--white-dim); position: absolute; top: -25px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
-    .science-cards { display: flex; flex-direction: column; gap: 30px; margin-top: 80px; max-width: 900px; margin-left: auto; margin-right: auto; }
-    .science-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 40px 30px; transition: all 0.4s; }
+    .regular-label { font-family: var(--font-accent); font-size: 0.75rem; font-weight: 600; color: rgba(255,255,255,0.7); display: block; margin-bottom: 8px; white-space: nowrap; }
+    .regular-line { width: 2px; height: 50px; background: rgba(255,255,255,0.4); margin: 0 auto; }
+    .regular-circle { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.5); border: 2px solid rgba(255,255,255,0.7); margin: -5px auto 0; }
+    .science-cards { display: flex; flex-direction: row; gap: 16px; margin-top: 50px; max-width: 900px; margin-left: auto; margin-right: auto; }
+    .science-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 30px 24px; transition: all 0.4s; flex: 1; }
     .science-card:hover { border-color: var(--green-primary); transform: translateY(-5px); }
     .card-icon { width: 40px; height: 40px; }
     .card-icon svg { width: 100%; height: 100%; }
-    .science-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 20px 0 12px; }
+    .science-card h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 14px 0 8px; }
     .science-card p { font-size: var(--body); color: var(--white-muted); line-height: 1.7; }
 
     /* === SHOWCASE === */
-    .showcase-section { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 80px 20px; }
+    .showcase-section { display: flex; align-items: center; justify-content: center; position: relative; padding: 60px 20px; overflow: visible; }
     .showcase-glow { position: absolute; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(200,168,78,0.06) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
-    .bottle-tilt-container { perspective: 1000px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transition: transform 0.1s ease-out; width: 100%; max-width: 600px; }
-    .showcase-bottle { height: 60vh; max-height: 500px; object-fit: contain; position: relative; z-index: 1; }
+    .bottle-tilt-container { perspective: 1000px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transition: transform 0.1s ease-out; width: 100%; max-width: 600px; transform-style: preserve-3d; overflow: visible; }
+    .showcase-bottle { height: 50vh; max-height: 500px; object-fit: contain; position: relative; z-index: 1; }
     .floating-badges { position: absolute; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; }
     .badge { position: absolute; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 30px; padding: 10px 20px; text-align: center; white-space: nowrap; }
     .badge-value { font-family: var(--font-accent); font-weight: 700; font-size: 1.2rem; color: var(--green-neon); display: block; }
     .badge-label { font-family: var(--font-body); font-size: 0.7rem; color: var(--white-muted); display: block; }
 
     /* === BENEFITS === */
-    .benefits-section { padding: 120px 20px; }
+    .benefits-section { padding: 60px 20px; }
     .benefits-container { max-width: 1200px; margin: 0 auto; }
-    .benefits-header { margin-bottom: 60px; }
+    .benefits-header { margin-bottom: 30px; }
     .benefits-header h2 { font-family: var(--font-display); font-size: var(--section-title); line-height: 1.1; }
-    .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    .benefit-card { border-radius: 20px; padding: 50px 40px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; min-height: 280px; border: 1px solid rgba(255,255,255,0.05); transition: transform 0.3s, border-color 0.3s; }
-    .benefit-card:hover { transform: translateY(-4px); border-color: var(--green-primary); }
-    .card-watermark { font-family: var(--font-display); font-size: 6rem; color: rgba(255,255,255,0.03); position: absolute; top: 20px; left: 30px; line-height: 1; }
-    .benefit-card h3 { font-family: var(--font-display); font-size: clamp(1.3rem, 2.5vw, 1.7rem); margin-bottom: 12px; position: relative; }
-    .benefit-card p { font-size: var(--body); color: var(--white-muted); line-height: 1.8; max-width: 500px; position: relative; }
+    .benefits-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .benefit-card { border-radius: 14px; padding: 24px 24px; display: flex; align-items: flex-start; gap: 20px; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.05); transition: border-color 0.3s; }
+    .benefit-card:hover { border-color: var(--green-primary); }
+    .card-number { font-family: var(--font-accent); font-size: 2rem; font-weight: 700; color: var(--green-primary); line-height: 1; flex-shrink: 0; min-width: 36px; }
+    .benefit-card-content { flex: 1; }
+    .benefit-card h3 { font-family: var(--font-display); font-size: 1.15rem; margin-bottom: 6px; }
+    .benefit-card p { font-size: 0.9rem; color: var(--white-muted); line-height: 1.6; }
 
     /* === PRICING === */
-    .pricing-section { padding: 120px 20px; }
+    .pricing-section { padding: 60px 20px; }
     .pricing-container { max-width: 1100px; margin: 0 auto; }
     .pricing-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
-    .pricing-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 50px 30px; text-align: center; position: relative; transition: all 0.4s; overflow: hidden; }
+    .pricing-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.06); border-radius: 20px; padding: 35px 24px; text-align: center; position: relative; transition: all 0.4s; overflow: hidden; }
     .pricing-card:hover { border-color: var(--gold); box-shadow: 0 0 40px rgba(200,168,78,0.08); }
     .pricing-card:hover .pricing-bottle { transform: scale(1.05); }
     .popular-ribbon { position: absolute; top: 20px; right: -1px; background: var(--gold); color: var(--black-deep); font-family: var(--font-accent); font-size: 0.65rem; text-transform: uppercase; padding: 6px 16px; border-radius: 0 20px 0 12px; font-weight: 700; }
@@ -216,7 +245,7 @@
     .buy-btn:hover { background: var(--gold); color: var(--black-deep); }
 
     /* === MINERALS === */
-    .minerals-section { background: var(--black-mid); padding: 120px 20px; }
+    .minerals-section { background: var(--black-mid); padding: 50px 20px; }
     .minerals-container { max-width: 1100px; margin: 0 auto; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; text-align: center; }
     .stat-item { }
@@ -228,7 +257,7 @@
     .mineral-scroll-track span { font-family: var(--font-body); font-size: 0.85rem; color: var(--white-dim); letter-spacing: 2px; }
 
     /* === COMPARISON === */
-    .comparison-section { padding: 120px 20px; }
+    .comparison-section { padding: 60px 20px; }
     .comparison-container { max-width: 900px; margin: 0 auto; }
     .comparison-header-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-bottom: 30px; text-align: center; }
     .col-left-header, .col-right-header { font-family: var(--font-accent); font-size: var(--small); text-transform: uppercase; letter-spacing: 3px; padding: 10px; }
@@ -236,27 +265,27 @@
     .col-right-header { color: var(--gold); }
     .comparison-rows { position: relative; }
     .comparison-rows::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--gold); opacity: 0.3; }
-    .comparison-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
+    .comparison-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.03); }
     .comp-left { color: var(--white-dim); text-align: right; padding-right: 40px; font-size: var(--body); }
     .comp-feature { background: var(--black-deep); padding: 4px 12px; font-family: var(--font-accent); font-size: var(--small); color: var(--white-muted); text-transform: uppercase; letter-spacing: 2px; position: relative; z-index: 1; white-space: nowrap; }
     .comp-right { color: var(--green-neon); font-weight: 600; text-align: left; padding-left: 40px; font-size: var(--body); }
 
     /* === FAQ === */
-    .faq-section { padding: 120px 20px; }
+    .faq-section { padding: 60px 20px; }
     .faq-container { max-width: 800px; margin: 0 auto; }
     .faq-item { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; margin-bottom: 8px; overflow: hidden; transition: border-color 0.3s; }
     .faq-item[open] { border-color: var(--green-primary); }
-    .faq-question { padding: 24px 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-family: var(--font-body); font-size: 1rem; font-weight: 500; }
+    .faq-question { padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; list-style: none; font-family: var(--font-body); font-size: 0.95rem; font-weight: 500; }
     .faq-question::-webkit-details-marker { display: none; }
     .faq-icon { font-family: var(--font-accent); font-size: 1.5rem; color: var(--gold); transition: transform 0.3s; flex-shrink: 0; margin-left: 20px; }
     .faq-item[open] .faq-icon { transform: rotate(45deg); }
-    .faq-answer { padding: 0 30px 24px; font-size: var(--body); color: var(--white-muted); line-height: 1.8; }
+    .faq-answer { padding: 0 24px 18px; font-size: 0.9rem; color: var(--white-muted); line-height: 1.7; }
 
     /* === TESTIMONIALS === */
-    .testimonials-section { padding: 100px 20px; }
+    .testimonials-section { padding: 60px 20px; }
     .testimonials-container { max-width: 1100px; margin: 0 auto; }
     .testimonials-grid { display: grid; grid-template-columns: 1fr; gap: 24px; }
-    .testimonial-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 40px 30px; position: relative; overflow: hidden; }
+    .testimonial-card { background: var(--black-soft); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 30px 24px; position: relative; overflow: hidden; }
     .quote-mark { position: absolute; top: 20px; left: 20px; font-family: var(--font-display); font-size: 4rem; color: var(--gold); opacity: 0.2; line-height: 1; }
     .stars { color: var(--gold); font-size: 1rem; margin-bottom: 16px; letter-spacing: 2px; }
     .testimonial-text { font-size: var(--body); color: var(--white-muted); line-height: 1.8; margin-bottom: 20px; }
@@ -267,7 +296,7 @@
 
 
     /* === CTA === */
-    .cta-section { min-height: 80vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 80px 20px; text-align: center; }
+    .cta-section { display: flex; align-items: center; justify-content: center; position: relative; padding: 60px 20px; text-align: center; }
     .cta-section::before { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; height: 60%; background: radial-gradient(ellipse at 50% 100%, rgba(200,168,78,0.08) 0%, transparent 60%); pointer-events: none; }
     .cta-content { position: relative; z-index: 1; }
     .cta-content h2 { font-family: var(--font-display); font-size: var(--section-title); margin-bottom: 16px; }
@@ -282,7 +311,7 @@
     .bulk-link:hover { color: var(--white); }
 
     /* === FOOTER === */
-    .footer { background: var(--black-mid); padding: 80px 20px 0; }
+    .footer { background: var(--black-mid); padding: 50px 20px 0; }
     .footer-container { max-width: 1200px; margin: 0 auto; }
     .footer-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
     .footer-brand img { height: 60px; margin-bottom: 15px; }
@@ -293,7 +322,7 @@
     .footer-links a, .footer-social a { display: block; font-size: var(--body); color: var(--white-dim); margin-bottom: 10px; transition: color 0.3s; }
     .footer-links a:hover, .footer-social a:hover { color: var(--white); }
     .footer-social p { font-size: var(--small); color: var(--white-dim); margin-top: 15px; }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 20px 0; margin-top: 60px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: var(--small); color: var(--white-dim); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.05); padding: 20px 0; margin-top: 40px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: var(--small); color: var(--white-dim); }
 
     /* === WHATSAPP === */
     .whatsapp-btn { position: fixed; bottom: 24px; right: 24px; z-index: 999; width: 56px; height: 56px; border-radius: 50%; background: var(--whatsapp-green); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); transition: transform 0.3s, box-shadow 0.3s; animation: whatsappPulse 3s ease-in-out infinite; opacity: 0; pointer-events: none; }
@@ -311,7 +340,7 @@
     .modal-card h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 25px; }
     .modal-card input, .modal-card select, .modal-card textarea { width: 100%; background: var(--black-mid); border: 1px solid rgba(255,255,255,0.08); color: white; border-radius: 8px; padding: 14px 18px; font-family: var(--font-body); font-size: 0.9rem; margin-bottom: 12px; transition: border-color 0.3s; outline: none; }
     .modal-card input:focus, .modal-card select:focus, .modal-card textarea:focus { border-color: var(--gold); }
-    .modal-card select { appearance: none; cursor: pointer; }
+    .modal-card select { appearance: none; cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' fill='none' stroke-width='1.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
     .modal-card textarea { resize: vertical; min-height: 60px; }
     .submit-btn { width: 100%; background: var(--gold); color: var(--black-deep); padding: 16px; font-family: var(--font-accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; border-radius: 8px; border: none; cursor: pointer; margin-top: 10px; transition: filter 0.3s; font-weight: 700; }
     .submit-btn:hover { filter: brightness(1.1); }
@@ -332,14 +361,18 @@
       .nav-links { display: flex; }
       .hamburger { display: none; }
       .hero-content { max-width: 55%; }
-      .science-cards { flex-direction: row; }
       .benefits-grid { grid-template-columns: repeat(2, 1fr); }
       .pricing-grid { grid-template-columns: repeat(3, 1fr); }
       .stats-grid { grid-template-columns: repeat(4, 1fr); }
       .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
-      .about-container { grid-template-columns: 45fr 55fr; align-items: center; }
+      .about-container { grid-template-columns: 1fr 1fr; align-items: center; }
       .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
       .badge { display: block; }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .floating-badges .badge[style*="left:-5%"] { left: 0% !important; }
+      .floating-badges .badge[style*="right:-5%"] { right: 0% !important; }
     }
 
     @media (max-width: 767px) {
@@ -350,76 +383,100 @@
       .hero { height: 100vh; height: 100dvh; }
       .hero-overlay { background: rgba(10,10,10,0.78); }
       .hero-content { max-width: 100%; padding: 0 20px; text-align: center; }
-      .hero-pretitle { font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 16px; }
+      .hero-pretitle { font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 12px; }
       .hero-tagline { margin-left: auto; margin-right: auto; font-size: 1rem; }
-      .hero-cta-group { flex-direction: column; align-items: center; gap: 12px; }
+      .hero-cta-group { flex-direction: column; align-items: center; gap: 10px; }
       .hero-cta { padding: 14px 32px; font-size: 0.75rem; width: 100%; max-width: 280px; text-align: center; }
       .scroll-indicator { bottom: 20px; }
 
-      .about-section { padding: 80px 16px; }
-      .about-container { gap: 40px; }
-      .about-left h2 { font-size: clamp(1.8rem, 6vw, 2.5rem); }
-      .about-left p { font-size: 0.95rem; }
-      .about-logo { max-width: 280px; }
+      .section-header { margin-bottom: 24px; }
+
+      .about-section { padding: 50px 16px; }
+      .about-container { gap: 24px; }
+      .about-left { text-align: center; }
+      .about-left h2 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+      .about-left p { font-size: 0.9rem; }
+      .story-sanskrit { font-size: 0.9rem; text-align: center; }
       .cert-badges { justify-content: center; }
+      .about-logo { width: 120px; }
+      .about-right { gap: 20px; }
 
-      .science-section { padding: 80px 16px; min-height: auto; }
-      .ph-scale-container { margin-top: 50px; }
-      .ph-numbers { font-size: 0.6rem; }
+      .science-section { padding: 50px 16px; }
+      .ph-scale-container { margin-top: 30px; padding-top: 70px; }
       .ph-numbers span { font-size: 0.55rem; }
+      .ph-marker { top: -60px; }
       .marker-top { font-size: 0.75rem; }
-      .science-cards { gap: 16px; margin-top: 50px; }
-      .science-card { padding: 30px 20px; }
+      .regular-label { font-size: 0.65rem; }
+      .marker-line, .regular-line { height: 40px; }
+      .science-cards { gap: 8px; margin-top: 30px; }
+      .science-card { padding: 14px 10px; }
+      .science-card h3 { font-size: 0.8rem; margin: 8px 0 4px; }
+      .science-card p { font-size: 0.7rem; line-height: 1.5; }
+      .card-icon { width: 24px; height: 24px; }
 
-      .showcase-section { flex-direction: column; padding: 60px 16px; min-height: auto; }
+      .showcase-section { flex-direction: column; padding: 40px 16px; }
       .bottle-tilt-container { width: 100%; }
-      .showcase-bottle { height: 45vh; max-height: 350px; }
-      .floating-badges { position: static; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px; }
-      .badge { position: static; text-align: center; padding: 12px 8px; }
+      .showcase-bottle { height: 35vh; max-height: 280px; }
+      .floating-badges { position: static; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+      .badge { position: static; text-align: center; padding: 10px 6px; }
+      .badge-value { font-size: 1rem; }
+      .badge-label { font-size: 0.6rem; }
 
-      .benefits-section { padding: 80px 16px; }
-      .benefit-card { min-height: 220px; padding: 35px 24px; }
-      .card-watermark { font-size: 4rem; }
+      .benefits-section { padding: 36px 16px; }
+      .benefits-header { margin-bottom: 16px; }
+      .benefit-card { padding: 16px 14px; gap: 12px; }
+      .card-number { font-size: 1.3rem; min-width: 24px; }
+      .benefit-card h3 { font-size: 1rem; }
+      .benefit-card p { font-size: 0.82rem; line-height: 1.5; }
 
-      .pricing-section { padding: 80px 16px; }
-      .pricing-grid { grid-template-columns: 1fr; gap: 16px; max-width: 400px; margin: 0 auto; }
-      .pricing-card { padding: 40px 24px; }
-      .pricing-bottle { height: 100px !important; }
+      .pricing-section { padding: 36px 16px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 12px; max-width: 340px; margin: 0 auto; }
+      .pricing-card { padding: 28px 20px; }
+      .pricing-bottle { height: 80px !important; }
+      .price { font-size: clamp(2rem, 5vw, 3rem); }
+      .savings-badge { margin: 6px 0 16px; }
 
-      .minerals-section { padding: 80px 16px; }
-      .stats-grid { gap: 30px; }
+      .minerals-section { padding: 36px 16px; }
+      .stats-grid { gap: 16px; }
+      .stat-number { font-size: clamp(2rem, 5vw, 3rem); }
+      .gold-divider { margin: 20px auto; }
 
-      .comparison-section { padding: 80px 16px; }
+      .comparison-section { padding: 36px 16px; }
       .comparison-header-row { display: none; }
       .comparison-rows::before { display: none; }
-      .comparison-row { grid-template-columns: 1fr; text-align: center; gap: 6px; padding: 20px 0; }
-      .comp-left, .comp-right { text-align: center; padding: 0; font-size: 0.9rem; }
-      .comp-feature { margin-bottom: 4px; display: inline-block; }
-      .comp-right { margin-top: 4px; }
+      .comparison-row { grid-template-columns: 1fr; text-align: center; gap: 4px; padding: 14px 0; }
+      .comp-left, .comp-right { text-align: center; padding: 0; font-size: 0.85rem; }
+      .comp-feature { margin-bottom: 2px; display: inline-block; font-size: 0.7rem; }
 
-      .faq-section { padding: 80px 16px; }
-      .faq-question { padding: 20px 20px; font-size: 0.9rem; }
-      .faq-answer { padding: 0 20px 20px; }
+      .faq-section { padding: 36px 16px; }
+      .faq-question { padding: 16px 16px; font-size: 0.88rem; }
+      .faq-answer { padding: 0 16px 16px; font-size: 0.82rem; }
+      .faq-item { margin-bottom: 6px; }
 
-      .testimonials-section { padding: 80px 16px; }
-      .testimonial-card { padding: 30px 20px; }
-      .quote-mark { font-size: 3rem; top: 12px; left: 12px; }
+      .testimonials-section { padding: 36px 16px; }
+      .testimonials-grid { gap: 10px; }
+      .testimonial-card { padding: 24px 18px; }
+      .testimonial-text { font-size: 0.85rem; line-height: 1.6; margin-bottom: 14px; }
+      .quote-mark { font-size: 2.5rem; top: 10px; left: 10px; }
 
-      .cta-section { min-height: 60vh; padding: 60px 16px; }
+      .cta-section { padding: 36px 16px; }
+      .cta-content h2 { font-size: clamp(1.5rem, 5vw, 2rem); }
+      .cta-content > p { margin-bottom: 24px; }
       .cta-buttons { flex-direction: column; align-items: center; width: 100%; }
-      .marketplace-btn { width: 100%; max-width: 300px; text-align: center; padding: 16px 30px; }
+      .marketplace-btn { width: 100%; max-width: 280px; text-align: center; padding: 14px 24px; font-size: 0.8rem; }
+      .bulk-link { margin-top: 20px; }
 
-      .footer { padding: 60px 16px 0; }
-      .footer-grid { gap: 30px; }
-      .footer-brand img { height: 50px; }
-      .footer-bottom { justify-content: center; text-align: center; flex-direction: column; gap: 6px; }
+      .footer { padding: 40px 16px 0; }
+      .footer-grid { gap: 24px; }
+      .footer-brand img { height: 45px; }
+      .footer-bottom { justify-content: center; text-align: center; flex-direction: column; gap: 4px; margin-top: 30px; }
 
-      .whatsapp-btn { bottom: 16px; right: 16px; width: 50px; height: 50px; }
-      .whatsapp-btn svg { width: 24px; height: 24px; }
+      .whatsapp-btn { bottom: 16px; right: 16px; width: 48px; height: 48px; }
+      .whatsapp-btn svg { width: 22px; height: 22px; }
 
-      .modal-card { padding: 30px 20px; border-radius: 16px; }
-      .modal-card h3 { font-size: 1.25rem; }
-      .modal-card input, .modal-card select, .modal-card textarea { padding: 12px 14px; font-size: 0.85rem; }
+      .modal-card { padding: 24px 18px; border-radius: 14px; }
+      .modal-card h3 { font-size: 1.2rem; margin-bottom: 18px; }
+      .modal-card input, .modal-card select, .modal-card textarea { padding: 12px 14px; font-size: 0.85rem; margin-bottom: 8px; }
     }
 
     @media (min-width: 1024px) {
@@ -433,15 +490,18 @@
 </head>
 <body>
 
+  <!-- SKIP LINK -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
   <!-- PRELOADER -->
   <div class="preloader">
     <div class="preloader-content">
       <div class="preloader-glow"></div>
-      <svg class="preloader-droplet" viewBox="0 0 60 80">
+      <svg class="preloader-droplet" viewBox="-2 -2 64 84">
         <path d="M30 5 C30 5 5 40 5 55 A25 25 0 0 0 55 55 C55 40 30 5 30 5Z" />
       </svg>
       <div class="preloader-text">
-        <span style="animation-delay:0.3s">V</span><span style="animation-delay:0.35s">A</span><span style="animation-delay:0.4s">I</span><span style="animation-delay:0.45s">D</span><span style="animation-delay:0.5s">Y</span><span style="animation-delay:0.55s">A</span><span style="animation-delay:0.6s">&nbsp;</span><span style="animation-delay:0.65s">R</span><span style="animation-delay:0.7s">I</span><span style="animation-delay:0.75s">S</span><span style="animation-delay:0.8s">H</span><span style="animation-delay:0.85s">I</span>
+        <span style="animation-delay:0.15s">V</span><span style="animation-delay:0.18s">A</span><span style="animation-delay:0.21s">I</span><span style="animation-delay:0.24s">D</span><span style="animation-delay:0.27s">Y</span><span style="animation-delay:0.30s">A</span><span style="animation-delay:0.33s">&nbsp;</span><span style="animation-delay:0.36s">R</span><span style="animation-delay:0.39s">I</span><span style="animation-delay:0.42s">S</span><span style="animation-delay:0.45s">H</span><span style="animation-delay:0.48s">I</span>
       </div>
     </div>
   </div>
@@ -449,7 +509,7 @@
   <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-container">
-      <a href="#" class="nav-logo"><img src="logo.png" alt="Vaidya Rishi"></a>
+      <a href="#" class="nav-logo"><img src="logo.png" alt="Vaidya Rishi — Premium Black Alkaline Water" width="150" height="55"></a>
       <div class="nav-links">
         <a href="#story">Story</a>
         <a href="#science">Science</a>
@@ -458,7 +518,7 @@
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
       </div>
-      <button class="hamburger" aria-label="Menu">
+      <button class="hamburger" aria-label="Open navigation menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -473,6 +533,7 @@
   </div>
 
   <!-- HERO -->
+  <main id="main">
   <section class="hero">
     <div class="hero-bg"></div>
     <div class="hero-overlay"></div>
@@ -480,8 +541,8 @@
     <div class="hero-content">
       <p class="hero-pretitle">Premium Black Alkaline Water</p>
       <h1>
-        <span class="hero-title-line">DARKNESS</span>
-        <span class="hero-title-line">THAT HEALS</span>
+        <span class="hero-title-line">PURITY</span>
+        <span class="hero-title-line">RUNS DEEP</span>
       </h1>
       <p class="hero-tagline">India's Premium Black Alkaline Water — Enriched with 70+ Minerals</p>
       <div class="hero-cta-group">
@@ -489,14 +550,14 @@
         <a href="#products" class="hero-cta secondary">Shop Now →</a>
       </div>
     </div>
-    <div class="scroll-indicator">
+    <div class="scroll-indicator" aria-hidden="true">
       <div class="scroll-line"><div class="scroll-dot"></div></div>
       <span class="scroll-text">SCROLL</span>
     </div>
   </section>
 
   <!-- MARQUEE -->
-  <div class="marquee-section">
+  <div class="marquee-section" aria-hidden="true">
     <div class="marquee-track">
       <div class="marquee-content"><span class="diamond">◆</span> 70+ MINERALS &nbsp;<span class="diamond">◆</span>&nbsp; 8+ pH ALKALINE &nbsp;<span class="diamond">◆</span>&nbsp; ZERO SUGAR &nbsp;<span class="diamond">◆</span>&nbsp; ZERO CALORIES &nbsp;<span class="diamond">◆</span>&nbsp; NON-CARBONATED &nbsp;<span class="diamond">◆</span>&nbsp; PREMIUM HYDRATION &nbsp;<span class="diamond">◆</span>&nbsp; 100% MORE OXYGEN &nbsp;<span class="diamond">◆</span>&nbsp; FSSAI APPROVED &nbsp;</div>
       <div class="marquee-content"><span class="diamond">◆</span> 70+ MINERALS &nbsp;<span class="diamond">◆</span>&nbsp; 8+ pH ALKALINE &nbsp;<span class="diamond">◆</span>&nbsp; ZERO SUGAR &nbsp;<span class="diamond">◆</span>&nbsp; ZERO CALORIES &nbsp;<span class="diamond">◆</span>&nbsp; NON-CARBONATED &nbsp;<span class="diamond">◆</span>&nbsp; PREMIUM HYDRATION &nbsp;<span class="diamond">◆</span>&nbsp; 100% MORE OXYGEN &nbsp;<span class="diamond">◆</span>&nbsp; FSSAI APPROVED &nbsp;</div>
@@ -508,6 +569,7 @@
     <div class="about-container">
       <div class="about-left">
         <span class="section-label">Our Story</span>
+        <p class="story-sanskrit">"प्रकृतिः रक्षति रक्षिता" — Nature protects those who protect it</p>
         <h2>Born From<br>Ancient Wisdom</h2>
         <p>Rooted in the ancient wisdom of Ayurveda, Vaidya Rishi was born from a simple belief — that nature holds the key to true wellness. We harness the power of fulvic and humic minerals, sourced deep from the earth, to create a premium black alkaline water enriched with 70+ trace elements. Every drop is a fusion of tradition and modern science, crafted to nourish your body at the cellular level.</p>
         <div class="cert-badges">
@@ -517,11 +579,9 @@
         </div>
       </div>
       <div class="about-right">
-        <img class="about-logo" src="logo-enhanced.png" alt="Vaidya Rishi Logo Enhanced" loading="lazy">
-        <div class="decorative-lines">
-          <div class="deco-line" style="width:80px"></div>
-          <div class="deco-line" style="width:120px"></div>
-          <div class="deco-line" style="width:60px"></div>
+        <img src="logo.png" alt="Vaidya Rishi" class="about-logo" />
+        <div class="about-video">
+          <iframe src="https://www.youtube.com/embed/ZxlFQfpoHnQ" title="Vaidya Rishi Product Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
       </div>
     </div>
@@ -537,6 +597,8 @@
       <div class="ph-bar">
         <div class="ph-marker regular" style="left:50%">
           <span class="regular-label">Regular Water</span>
+          <div class="regular-line"></div>
+          <div class="regular-circle"></div>
         </div>
         <div class="ph-marker vaidya">
           <span class="marker-top">8+ pH</span>
@@ -578,7 +640,7 @@
   <section id="products" class="showcase-section">
     <div class="showcase-glow"></div>
     <div class="bottle-tilt-container">
-      <img class="showcase-bottle" src="bottle.png" alt="Vaidya Rishi Black Alkaline Water Bottle" loading="lazy">
+      <img class="showcase-bottle" src="bottle.png" alt="Vaidya Rishi 1000ml Black Alkaline Water bottle — enriched with 70+ minerals" width="300" height="500" loading="lazy">
       <div class="floating-badges">
         <div class="badge" style="top:15%;left:0%"><span class="badge-value">pH 8+</span><span class="badge-label">Alkaline</span></div>
         <div class="badge" style="top:15%;right:0%"><span class="badge-value">70+</span><span class="badge-label">Minerals</span></div>
@@ -599,24 +661,32 @@
       </div>
       <div class="benefits-grid">
         <div class="benefit-card" style="background:linear-gradient(135deg,#0d1f0d 0%,#0A0A0A 100%)">
-          <div class="card-watermark">01</div>
-          <h3>Optimized Hydration</h3>
-          <p>The ionized formulation aids in faster cellular absorption, helping you sustain hydration levels longer during workouts or busy routines.</p>
+          <span class="card-number">01</span>
+          <div class="benefit-card-content">
+            <h3>Optimized Hydration</h3>
+            <p>Ionized formulation aids faster cellular absorption, sustaining hydration longer during workouts or busy routines.</p>
+          </div>
         </div>
         <div class="benefit-card" style="background:linear-gradient(135deg,#1a1608 0%,#0A0A0A 100%)">
-          <div class="card-watermark">02</div>
-          <h3>Acid-Base Balance</h3>
-          <p>The 8+ pH continuously works to combat lifestyle-induced acidity and acid buildup in the body.</p>
+          <span class="card-number">02</span>
+          <div class="benefit-card-content">
+            <h3>Acid-Base Balance</h3>
+            <p>8+ pH works to combat lifestyle-induced acidity and acid buildup in the body.</p>
+          </div>
         </div>
         <div class="benefit-card" style="background:linear-gradient(135deg,#0d1a1a 0%,#0A0A0A 100%)">
-          <div class="card-watermark">03</div>
-          <h3>Detox &amp; Metabolism Boost</h3>
-          <p>Aids the body in flushing out metabolic toxins while providing an organic metabolic boost to enhance physical endurance.</p>
+          <span class="card-number">03</span>
+          <div class="benefit-card-content">
+            <h3>Detox &amp; Metabolism</h3>
+            <p>Flushes metabolic toxins while boosting endurance and physical performance.</p>
+          </div>
         </div>
         <div class="benefit-card" style="background:linear-gradient(135deg,#0d1f0d 0%,#0A0A0A 100%)">
-          <div class="card-watermark">04</div>
-          <h3>Electrolyte Replenishment</h3>
-          <p>Contains vital electrolytes — calcium, magnesium, sodium, potassium — that support proper fluid balance and overall well-being.</p>
+          <span class="card-number">04</span>
+          <div class="benefit-card-content">
+            <h3>Electrolyte Replenishment</h3>
+            <p>Calcium, magnesium, sodium, potassium — vital electrolytes for fluid balance and well-being.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -632,28 +702,28 @@
       <div class="pricing-grid">
         <div class="pricing-card">
           <span class="size-label">250 ML</span>
-          <img class="pricing-bottle" src="bottle.png" alt="250ml Bottle" style="height:120px" loading="lazy">
+          <img class="pricing-bottle" src="bottle.png" alt="250ml Bottle" style="height:100px" width="60" height="100" loading="lazy">
           <div class="price">₹20</div>
-          <div class="mrp">MRP ₹50</div>
+          <del class="mrp" aria-label="Original price ₹50">MRP ₹50</del>
           <span class="savings-badge">SAVE 60%</span>
-          <a href="https://www.amazon.in" target="_blank" rel="noopener" class="buy-btn">Buy Now</a>
+          <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="buy-btn" aria-label="Buy 250ml on Amazon India (opens in new tab)">Buy Now</a>
         </div>
         <div class="pricing-card">
           <div class="popular-ribbon">POPULAR</div>
           <span class="size-label">500 ML</span>
-          <img class="pricing-bottle" src="bottle.png" alt="500ml Bottle" style="height:160px" loading="lazy">
+          <img class="pricing-bottle" src="bottle.png" alt="500ml Bottle" style="height:150px" width="70" height="150" loading="lazy">
           <div class="price">₹35</div>
-          <div class="mrp">MRP ₹100</div>
+          <del class="mrp" aria-label="Original price ₹100">MRP ₹100</del>
           <span class="savings-badge">SAVE 65%</span>
-          <a href="https://www.amazon.in" target="_blank" rel="noopener" class="buy-btn">Buy Now</a>
+          <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="buy-btn" aria-label="Buy 500ml on Amazon India (opens in new tab)">Buy Now</a>
         </div>
         <div class="pricing-card">
           <span class="size-label">1000 ML</span>
-          <img class="pricing-bottle" src="bottle.png" alt="1000ml Bottle" style="height:200px" loading="lazy">
+          <img class="pricing-bottle" src="bottle.png" alt="1000ml Bottle" style="height:220px" width="80" height="220" loading="lazy">
           <div class="price">₹70</div>
-          <div class="mrp">MRP ₹200</div>
+          <del class="mrp" aria-label="Original price ₹200">MRP ₹200</del>
           <span class="savings-badge">SAVE 65%</span>
-          <a href="https://www.amazon.in" target="_blank" rel="noopener" class="buy-btn">Buy Now</a>
+          <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="buy-btn" aria-label="Buy 1000ml on Amazon India (opens in new tab)">Buy Now</a>
         </div>
       </div>
     </div>
@@ -783,11 +853,11 @@
   <!-- CTA -->
   <section class="cta-section">
     <div class="cta-content">
-      <h2>Experience The Darkness</h2>
+      <h2>Experience The Depth</h2>
       <p>Available on India's leading marketplaces</p>
       <div class="cta-buttons">
-        <a href="https://www.amazon.in" target="_blank" rel="noopener" class="marketplace-btn amazon">Amazon India</a>
-        <a href="https://www.indiamart.com" target="_blank" rel="noopener" class="marketplace-btn indiamart">IndiaMART</a>
+        <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="marketplace-btn amazon" aria-label="Buy on Amazon India (opens in new tab)">Amazon India</a>
+        <a href="https://www.indiamart.com" target="_blank" rel="noopener" class="marketplace-btn indiamart" aria-label="Buy on IndiaMART (opens in new tab)">IndiaMART</a>
       </div>
       <button class="bulk-link" id="bulkOrderTrigger">or contact us for bulk orders →</button>
     </div>
@@ -798,10 +868,10 @@
     <div class="footer-container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <img src="logo.png" alt="Vaidya Rishi" loading="lazy">
+          <img src="logo.png" alt="Vaidya Rishi" width="150" height="60" loading="lazy">
           <p>Premium Black Alkaline Water</p>
           <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener">📱 WhatsApp: [+91-XXXXXXXXXX]</a>
-          <a href="mailto:info@vaidyarishi.com">✉️ Email: [info@vaidyarishi.com]</a>
+          <a href="mailto:vaidyarishiho@gmail.com">✉️ Email: vaidyarishiho@gmail.com</a>
         </div>
         <div class="footer-links">
           <h4>Quick Links</h4>
@@ -816,7 +886,7 @@
           <h4>Follow Us</h4>
           <a href="#">Instagram</a>
           <a href="#">Facebook</a>
-          <a href="#">YouTube</a>
+          <a href="https://www.youtube.com/@vaidyarishiindia" target="_blank" rel="noopener">YouTube</a>
           <p>Available on: Amazon · IndiaMART</p>
         </div>
       </div>
@@ -829,7 +899,8 @@
   </footer>
 
   <!-- WHATSAPP -->
-  <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+  </main>
+  <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chat on WhatsApp (opens in new tab)">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
@@ -871,7 +942,7 @@
       let lenis;
       const isMobile = /Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
       if (!prefersReduced && !isMobile) {
-        lenis = new Lenis({ duration: 1.2, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+        lenis = new Lenis({ duration: 0.8, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, wheelMultiplier: 1.2 });
       }
 
       // === GSAP SETUP ===
@@ -888,21 +959,16 @@
         preloader.style.display = 'none';
         document.querySelector('.whatsapp-btn').classList.add('visible');
       } else {
-        setTimeout(() => { preloader.classList.add('done'); }, 2500);
-        preloader.addEventListener('transitionend', () => {
+        setTimeout(() => { preloader.classList.add('done'); }, 1400);
+        let heroStarted = false;
+        function startHero() {
+          if (heroStarted) return;
+          heroStarted = true;
           preloader.style.display = 'none';
-          initHeroTimeline();
           document.querySelector('.whatsapp-btn').classList.add('visible');
-        });
-      }
-
-      // === HERO TIMELINE ===
-      function initHeroTimeline() {
-        const tl = gsap.timeline();
-        tl.from('.hero-pretitle', { opacity: 0, y: 30, duration: 0.8 })
-          .from('.hero-title-line', { clipPath: 'inset(100% 0 0 0)', duration: 1, stagger: 0.3, ease: 'power3.out' }, '-=0.4')
-          .from('.hero-tagline', { opacity: 0, duration: 0.8 }, '-=0.5')
-          .from('.hero-cta', { opacity: 0, y: 20, stagger: 0.15, duration: 0.6 }, '-=0.3');
+        }
+        preloader.addEventListener('transitionend', startHero);
+        setTimeout(startHero, 2200);
       }
 
       // === NAVBAR SCROLL ===
@@ -917,7 +983,10 @@
       hamburger.addEventListener('click', () => {
         hamburger.classList.toggle('active');
         mobileOverlay.classList.toggle('active');
-        document.body.style.overflow = mobileOverlay.classList.contains('active') ? 'hidden' : '';
+        const isOpen = mobileOverlay.classList.contains('active');
+        hamburger.setAttribute('aria-expanded', isOpen);
+        hamburger.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+        document.body.style.overflow = isOpen ? 'hidden' : '';
       });
       mobileOverlay.querySelectorAll('a').forEach(a => {
         a.addEventListener('click', () => {
@@ -931,11 +1000,16 @@
       document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', (e) => {
           const href = link.getAttribute('href');
-          if (href === '#' || href === '#placeholder') return;
+          if (href === '#placeholder') return;
           e.preventDefault();
+          if (href === '#') {
+            if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
           const target = document.querySelector(href);
           if (target) {
-            if (lenis) lenis.scrollTo(target);
+            if (lenis) lenis.scrollTo(target, { offset: -80 });
             else target.scrollIntoView({ behavior: 'smooth' });
           }
         });
@@ -975,29 +1049,26 @@
 
       // === SCROLL TRIGGER ANIMATIONS ===
       if (!prefersReduced) {
-        // About — slide in only, no opacity
+        // About — slide in
         gsap.from('.about-left', { x: -40, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: '.about-section', start: 'top 80%' } });
         gsap.from('.about-right', { x: 40, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: '.about-section', start: 'top 80%' } });
 
         // pH marker
         gsap.fromTo('.ph-marker.vaidya', { left: '50%' }, { left: '60.7%', duration: 1.5, ease: 'power2.out', scrollTrigger: { trigger: '.ph-scale-container', start: 'top 70%' } });
 
-        // Science cards — y only
+        // Science cards
         gsap.from('.science-card', { y: 30, stagger: 0.15, duration: 0.8, ease: 'power2.out', scrollTrigger: { trigger: '.science-cards', start: 'top 85%' } });
 
-        // Showcase bottle — simple scale, NO opacity, NO scrub
+        // Showcase bottle — scale
         gsap.from('.showcase-bottle', { scale: 0.9, duration: 1, ease: 'power2.out', scrollTrigger: { trigger: '.showcase-section', start: 'top 80%' } });
 
         // Badges — scale pop
         gsap.from('.badge', { scale: 0.5, stagger: 0.1, duration: 0.5, ease: 'back.out(1.7)', scrollTrigger: { trigger: '.showcase-section', start: 'top 60%' } });
 
-        // Benefits — simple stagger
+        // Benefits
         gsap.from('.benefit-card', { y: 30, stagger: 0.1, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '.benefits-section', start: 'top 80%' } });
 
-        // === POST-BENEFITS SECTIONS: NO opacity animations — only y-translate ===
-        // This prevents the "invisible content" bug caused by pin position miscalculation
-
-        // Pricing — y slide only
+        // Pricing
         gsap.from('.pricing-card', { y: 30, stagger: 0.1, duration: 0.6, ease: 'power2.out', scrollTrigger: { trigger: '.pricing-section', start: 'top 90%' } });
 
         // Comparison rows
@@ -1062,20 +1133,29 @@
       const bulkTrigger = document.getElementById('bulkOrderTrigger');
       const modalClose = document.getElementById('modalClose');
 
-      bulkTrigger.addEventListener('click', () => { bulkModal.classList.add('active'); });
-      modalClose.addEventListener('click', () => { bulkModal.classList.remove('active'); });
-      bulkModal.addEventListener('click', (e) => { if (e.target === bulkModal) bulkModal.classList.remove('active'); });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && bulkModal.classList.contains('active')) bulkModal.classList.remove('active'); });
+      bulkTrigger.addEventListener('click', () => { bulkModal.classList.add('active'); bulkModal.querySelector('input, select, textarea').focus(); });
+      modalClose.addEventListener('click', () => { bulkModal.classList.remove('active'); bulkTrigger.focus(); });
+      bulkModal.addEventListener('click', (e) => { if (e.target === bulkModal) { bulkModal.classList.remove('active'); bulkTrigger.focus(); } });
+      document.addEventListener('keydown', (e) => {
+        if (!bulkModal.classList.contains('active')) return;
+        if (e.key === 'Escape') { bulkModal.classList.remove('active'); bulkTrigger.focus(); return; }
+        if (e.key === 'Tab') {
+          const focusable = bulkModal.querySelectorAll('input,select,textarea,button,[tabindex]:not([tabindex="-1"])');
+          const first = focusable[0], last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        }
+      });
 
       document.getElementById('bulkForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const form = e.target;
-        const name = form.name.value || 'Not provided';
-        const phone = form.phone.value || 'Not provided';
-        const email = form.email.value || 'Not provided';
-        const city = form.city.value || 'Not provided';
-        const qty = form.quantity.value || 'Not specified';
-        const msg = form.message.value || 'None';
+        const name = form.querySelector('[name="name"]').value || 'Not provided';
+        const phone = form.querySelector('[name="phone"]').value || 'Not provided';
+        const email = form.querySelector('[name="email"]').value || 'Not provided';
+        const city = form.querySelector('[name="city"]').value || 'Not provided';
+        const qty = form.querySelector('[name="quantity"]').value || 'Not specified';
+        const msg = form.querySelector('[name="message"]').value || 'None';
         const text = encodeURIComponent(
           `*Bulk Order Inquiry — Vaidya Rishi*\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nCity: ${city}\nQuantity: ${qty} units\nMessage: ${msg}`
         );
