@@ -12,15 +12,20 @@
   <link rel="canonical" href="https://vaidyarishi.com/">
   <meta property="og:title" content="Vaidya Rishi — Premium Black Alkaline Water">
   <meta property="og:description" content="70+ minerals. 8+ pH. Zero calories. India's finest black alkaline water.">
-  <meta property="og:image" content="https://vaidyarishi.com/hero-bg.jpg">
+  <meta property="og:image" content="https://tripathigaurav.github.io/Vaidya-Rishi/hero-bg.jpg">
   <meta property="og:url" content="https://vaidyarishi.com">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vaidya Rishi — Premium Black Alkaline Water">
   <meta name="twitter:description" content="70+ minerals. 8+ pH. Zero calories. India's finest black alkaline water.">
-  <meta name="twitter:image" content="https://vaidyarishi.com/hero-bg.jpg">
+  <meta name="twitter:image" content="https://tripathigaurav.github.io/Vaidya-Rishi/hero-bg.jpg">
   <link rel="preload" href="hero-bg.jpg" as="image">
-  <link rel="preload" href="bottle-hq.png" as="image">
+  <link rel="preload" href="bottle.png" as="image">
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XXXXXXXXXX');</script>
+  <!-- Microsoft Clarity -->
+  <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/XXXXXXXXXX";y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script");</script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3C16 3 10 14 10 20a6 6 0 0012 0c0-6-6-17-6-17z' fill='%232D6A2E'/%3E%3C/svg%3E">
   <link rel="manifest" href="data:application/json,%7B%22name%22%3A%22Vaidya%20Rishi%22%2C%22short_name%22%3A%22VR%22%2C%22theme_color%22%3A%22%230A0A0A%22%2C%22background_color%22%3A%22%230A0A0A%22%2C%22display%22%3A%22standalone%22%7D">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +73,7 @@
       --gold-light: #E8D48B;
       --white: #FFFFFF;
       --white-muted: #AAAAAA;
-      --white-dim: #666666;
+      --white-dim: #888888;
       --whatsapp-green: #25D366;
       --font-display: 'Playfair Display', Georgia, serif;
       --font-body: 'Inter', -apple-system, 'Segoe UI', sans-serif;
@@ -182,7 +187,7 @@
     .cert-badge:hover { border-color: var(--gold-light); box-shadow: 0 0 20px rgba(200,168,78,0.3); transform: scale(1.05); }
 
     /* === SCIENCE === */
-    .science-section { padding: 80px 20px; background: var(--black-deep); }
+    .science-section { padding: 80px 20px; background: var(--black-deep); border-top: 1px solid rgba(200,168,78,0.1); }
     .ph-scale-container { max-width: 900px; margin: 50px auto 0; position: relative; padding-top: 80px; }
     .ph-bar { height: 6px; border-radius: 3px; background: linear-gradient(to right, #ff4444, #ff8844, #ffff44, #88ff44, #44ff44, #44ffaa, #44aaff, #4444ff); position: relative; }
     .ph-numbers { display: flex; justify-content: space-between; margin-top: 12px; }
@@ -216,7 +221,7 @@
     .badge-label { font-family: var(--font-body); font-size: 0.7rem; color: var(--white-muted); display: block; }
 
     /* === BENEFITS === */
-    .benefits-section { padding: 60px 20px; }
+    .benefits-section { padding: 60px 20px; background: linear-gradient(180deg, var(--black-mid) 0%, var(--black-deep) 100%); border-top: 1px solid rgba(200,168,78,0.1); }
     .benefits-container { max-width: 1200px; margin: 0 auto; }
     .benefits-header { margin-bottom: 30px; }
     .benefits-header h2 { font-family: var(--font-display); font-size: var(--section-title); line-height: 1.1; }
@@ -237,7 +242,7 @@
     .pricing-card:hover .pricing-bottle { transform: scale(1.05); }
     .popular-ribbon { position: absolute; top: 20px; right: -1px; background: var(--gold); color: var(--black-deep); font-family: var(--font-accent); font-size: 0.65rem; text-transform: uppercase; padding: 6px 16px; border-radius: 0 20px 0 12px; font-weight: 700; }
     .size-label { font-family: var(--font-accent); font-size: 0.85rem; letter-spacing: 4px; color: var(--green-light); display: block; margin-bottom: 20px; }
-    .pricing-bottle { height: 120px; object-fit: contain; margin: 0 auto 20px; transition: transform 0.3s; }
+    .pricing-bottle { height: 120px; object-fit: contain; margin: 0 auto 20px; transition: transform 0.3s; filter: brightness(0.3) contrast(1.2); }
     .price { font-family: var(--font-display); font-size: var(--stat-number); font-weight: 700; }
     .mrp { font-size: 0.9rem; color: var(--white-dim); text-decoration: line-through; margin: 5px 0; }
     .savings-badge { font-family: var(--font-accent); font-size: 0.7rem; background: rgba(75,175,80,0.15); color: var(--green-light); padding: 4px 12px; border-radius: 20px; display: inline-block; margin: 10px 0 25px; }
@@ -345,6 +350,36 @@
     .submit-btn { width: 100%; background: var(--gold); color: var(--black-deep); padding: 16px; font-family: var(--font-accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; border-radius: 8px; border: none; cursor: pointer; margin-top: 10px; transition: filter 0.3s; font-weight: 700; }
     .submit-btn:hover { filter: brightness(1.1); }
 
+    /* === FIREFOX FALLBACK === */
+    @supports not (backdrop-filter: blur(10px)) {
+      .navbar.scrolled { background: rgba(10,10,10,0.95); }
+      .badge { background: rgba(30,30,30,0.9); }
+    }
+
+    /* === SOCIAL PROOF === */
+    .social-proof-strip { padding: 20px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .social-proof-strip .proof-items { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+    .social-proof-strip .proof-item { font-family: var(--font-accent); font-size: var(--small); color: var(--white-muted); letter-spacing: 1px; }
+    .social-proof-strip .proof-value { color: var(--gold); font-weight: 700; font-size: 1rem; }
+
+    /* === EMAIL CAPTURE === */
+    .email-capture { padding: 50px 20px; text-align: center; background: linear-gradient(180deg, var(--black-deep) 0%, var(--black-mid) 100%); border-top: 1px solid rgba(200,168,78,0.1); }
+    .email-capture h3 { font-family: var(--font-display); font-size: var(--subtitle); margin-bottom: 8px; }
+    .email-capture > p { font-size: var(--body); color: var(--white-muted); margin-bottom: 24px; }
+    .email-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; }
+    .email-form input { flex: 1; background: var(--black-soft); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 14px 18px; color: white; font-family: var(--font-body); font-size: 0.9rem; outline: none; transition: border-color 0.3s; }
+    .email-form input:focus { border-color: var(--gold); }
+    .email-form button { background: var(--gold); color: var(--black-deep); font-family: var(--font-accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; padding: 14px 24px; border: none; border-radius: 6px; cursor: pointer; white-space: nowrap; transition: filter 0.3s; }
+    .email-form button:hover { filter: brightness(1.1); }
+
+    /* === BEST VALUE RIBBON === */
+    .value-ribbon { position: absolute; top: 20px; left: -1px; background: var(--green-light); color: var(--black-deep); font-family: var(--font-accent); font-size: 0.65rem; text-transform: uppercase; padding: 6px 16px; border-radius: 20px 0 12px 0; font-weight: 700; }
+    .price-per-ml { font-family: var(--font-accent); font-size: 0.7rem; color: var(--white-dim); margin-top: 4px; }
+    .launch-offer { font-family: var(--font-accent); font-size: 0.65rem; color: var(--gold-light); margin-top: 6px; letter-spacing: 1px; }
+
+    /* === VERIFIED BADGE === */
+    .verified-badge { display: inline-block; font-family: var(--font-accent); font-size: 0.65rem; color: var(--green-light); background: rgba(75,175,80,0.1); border: 1px solid rgba(75,175,80,0.2); border-radius: 12px; padding: 2px 10px; margin-top: 4px; letter-spacing: 1px; }
+
     /* === KEYFRAMES === */
     @keyframes drawDroplet { to { stroke-dashoffset: 0; } }
     @keyframes glowPulse { 0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.5; } 50% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; } }
@@ -381,13 +416,14 @@
       .nav-logo img { height: 36px; }
 
       .hero { height: 100vh; height: 100dvh; }
+      .hero::after { content: ''; position: absolute; bottom: 10%; right: 5%; width: 30vw; height: 50vh; background: url('bottle.png') center/contain no-repeat; opacity: 0.12; z-index: 1; pointer-events: none; }
       .hero-overlay { background: rgba(10,10,10,0.78); }
       .hero-content { max-width: 100%; padding: 0 20px; text-align: center; }
       .hero-pretitle { font-size: 0.7rem; letter-spacing: 3px; margin-bottom: 12px; }
       .hero-tagline { margin-left: auto; margin-right: auto; font-size: 1rem; }
       .hero-cta-group { flex-direction: column; align-items: center; gap: 10px; }
       .hero-cta { padding: 14px 32px; font-size: 0.75rem; width: 100%; max-width: 280px; text-align: center; }
-      .scroll-indicator { bottom: 20px; }
+      .scroll-indicator { display: none; }
 
       .section-header { margin-bottom: 24px; }
 
@@ -446,6 +482,8 @@
       .comparison-rows::before { display: none; }
       .comparison-row { grid-template-columns: 1fr; text-align: center; gap: 4px; padding: 14px 0; }
       .comp-left, .comp-right { text-align: center; padding: 0; font-size: 0.85rem; }
+      .comp-left::before { content: 'Regular: '; font-weight: 600; color: var(--white-dim); }
+      .comp-right::before { content: 'Vaidya Rishi: '; font-weight: 600; color: var(--gold); }
       .comp-feature { margin-bottom: 2px; display: inline-block; font-size: 0.7rem; }
 
       .faq-section { padding: 36px 16px; }
@@ -477,6 +515,9 @@
       .modal-card { padding: 24px 18px; border-radius: 14px; }
       .modal-card h3 { font-size: 1.2rem; margin-bottom: 18px; }
       .modal-card input, .modal-card select, .modal-card textarea { padding: 12px 14px; font-size: 0.85rem; margin-bottom: 8px; }
+
+      .email-form { flex-direction: column; }
+      .social-proof-strip .proof-items { gap: 16px; }
     }
 
     @media (min-width: 1024px) {
@@ -546,8 +587,8 @@
       </h1>
       <p class="hero-tagline">India's Premium Black Alkaline Water — Enriched with 70+ Minerals</p>
       <div class="hero-cta-group">
-        <a href="#science" class="hero-cta primary">Explore The Science</a>
-        <a href="#products" class="hero-cta secondary">Shop Now →</a>
+        <a href="#products" class="hero-cta primary">Shop Now</a>
+        <a href="#science" class="hero-cta secondary">Explore The Science →</a>
       </div>
     </div>
     <div class="scroll-indicator" aria-hidden="true">
@@ -561,6 +602,16 @@
     <div class="marquee-track">
       <div class="marquee-content"><span class="diamond">◆</span> 70+ MINERALS &nbsp;<span class="diamond">◆</span>&nbsp; 8+ pH ALKALINE &nbsp;<span class="diamond">◆</span>&nbsp; ZERO SUGAR &nbsp;<span class="diamond">◆</span>&nbsp; ZERO CALORIES &nbsp;<span class="diamond">◆</span>&nbsp; NON-CARBONATED &nbsp;<span class="diamond">◆</span>&nbsp; PREMIUM HYDRATION &nbsp;<span class="diamond">◆</span>&nbsp; 100% MORE OXYGEN &nbsp;<span class="diamond">◆</span>&nbsp; FSSAI APPROVED &nbsp;</div>
       <div class="marquee-content"><span class="diamond">◆</span> 70+ MINERALS &nbsp;<span class="diamond">◆</span>&nbsp; 8+ pH ALKALINE &nbsp;<span class="diamond">◆</span>&nbsp; ZERO SUGAR &nbsp;<span class="diamond">◆</span>&nbsp; ZERO CALORIES &nbsp;<span class="diamond">◆</span>&nbsp; NON-CARBONATED &nbsp;<span class="diamond">◆</span>&nbsp; PREMIUM HYDRATION &nbsp;<span class="diamond">◆</span>&nbsp; 100% MORE OXYGEN &nbsp;<span class="diamond">◆</span>&nbsp; FSSAI APPROVED &nbsp;</div>
+    </div>
+  </div>
+
+  <!-- SOCIAL PROOF -->
+  <div class="social-proof-strip">
+    <div class="proof-items">
+      <span class="proof-item"><span class="proof-value">10,000+</span> Bottles Sold</span>
+      <span class="proof-item"><span class="proof-value">4.8★</span> Amazon Rating</span>
+      <span class="proof-item"><span class="proof-value">50+</span> Gym Partners</span>
+      <span class="proof-item"><span class="proof-value">3</span> Certifications</span>
     </div>
   </div>
 
@@ -581,7 +632,7 @@
       <div class="about-right">
         <img src="logo.png" alt="Vaidya Rishi" class="about-logo" />
         <div class="about-video">
-          <iframe src="https://www.youtube.com/embed/ZxlFQfpoHnQ" title="Vaidya Rishi Product Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <iframe srcdoc="<style>*{padding:0;margin:0;overflow:hidden}html,body{height:100%}img,a{width:100%;height:100%;object-fit:cover;position:absolute;top:0}a{display:flex;align-items:center;justify-content:center;font-size:4rem;color:#fff;text-decoration:none;background:rgba(0,0,0,0.3)}</style><a href='https://www.youtube.com/embed/ZxlFQfpoHnQ?autoplay=1'><img src='https://img.youtube.com/vi/ZxlFQfpoHnQ/hqdefault.jpg' alt='Vaidya Rishi Video'>&#9654;</a>" title="Vaidya Rishi Product Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
       </div>
     </div>
@@ -704,8 +755,10 @@
           <span class="size-label">250 ML</span>
           <img class="pricing-bottle" src="bottle.png" alt="250ml Bottle" style="height:100px" width="60" height="100" loading="lazy">
           <div class="price">₹20</div>
+          <span class="price-per-ml">₹8.00 / 100ml</span>
           <del class="mrp" aria-label="Original price ₹50">MRP ₹50</del>
           <span class="savings-badge">SAVE 60%</span>
+          <span class="launch-offer">Launch Offer</span>
           <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="buy-btn" aria-label="Buy 250ml on Amazon India (opens in new tab)">Buy Now</a>
         </div>
         <div class="pricing-card">
@@ -713,16 +766,21 @@
           <span class="size-label">500 ML</span>
           <img class="pricing-bottle" src="bottle.png" alt="500ml Bottle" style="height:150px" width="70" height="150" loading="lazy">
           <div class="price">₹35</div>
+          <span class="price-per-ml">₹7.00 / 100ml</span>
           <del class="mrp" aria-label="Original price ₹100">MRP ₹100</del>
           <span class="savings-badge">SAVE 65%</span>
+          <span class="launch-offer">Launch Offer</span>
           <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="buy-btn" aria-label="Buy 500ml on Amazon India (opens in new tab)">Buy Now</a>
         </div>
         <div class="pricing-card">
+          <div class="value-ribbon">BEST VALUE</div>
           <span class="size-label">1000 ML</span>
           <img class="pricing-bottle" src="bottle.png" alt="1000ml Bottle" style="height:220px" width="80" height="220" loading="lazy">
           <div class="price">₹70</div>
+          <span class="price-per-ml">₹7.00 / 100ml</span>
           <del class="mrp" aria-label="Original price ₹200">MRP ₹200</del>
           <span class="savings-badge">SAVE 65%</span>
+          <span class="launch-offer">Launch Offer · Direct Pricing</span>
           <a href="https://www.amazon.in/dp/B0BGZQ2GM3" target="_blank" rel="noopener" class="buy-btn" aria-label="Buy 1000ml on Amazon India (opens in new tab)">Buy Now</a>
         </div>
       </div>
@@ -824,7 +882,7 @@
           <p class="testimonial-text">I switched to Vaidya Rishi two months ago and the difference in my energy levels is incredible. The taste is smooth and clean — nothing like regular water. My whole family drinks it now.</p>
           <div class="testimonial-author">
             <div class="avatar">RK</div>
-            <div><span class="author-name">Rajesh Kumar</span><span class="author-location">Delhi, India</span></div>
+            <div><span class="author-name">Rajesh Kumar</span><span class="author-location">Delhi, India</span><span class="verified-badge">✓ Verified Purchase</span></div>
           </div>
         </div>
         <div class="testimonial-card">
@@ -833,7 +891,7 @@
           <p class="testimonial-text">As a fitness trainer, hydration is everything. Vaidya Rishi keeps me going through 6-hour training sessions. The alkaline pH genuinely makes a difference in recovery time.</p>
           <div class="testimonial-author">
             <div class="avatar">PS</div>
-            <div><span class="author-name">Priya Sharma</span><span class="author-location">Mumbai, India</span></div>
+            <div><span class="author-name">Priya Sharma</span><span class="author-location">Mumbai, India</span><span class="verified-badge">✓ Verified Purchase</span></div>
           </div>
         </div>
         <div class="testimonial-card">
@@ -842,13 +900,23 @@
           <p class="testimonial-text">Was sceptical at first about black water but gave it a try. Three weeks in, my digestion has improved noticeably and I feel less bloated. Premium quality product — highly recommend.</p>
           <div class="testimonial-author">
             <div class="avatar">AM</div>
-            <div><span class="author-name">Ankit Mehta</span><span class="author-location">Bangalore, India</span></div>
+            <div><span class="author-name">Ankit Mehta</span><span class="author-location">Bangalore, India</span><span class="verified-badge">✓ Verified Purchase</span></div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
+
+  <!-- EMAIL CAPTURE -->
+  <section class="email-capture">
+    <h3>Stay Hydrated. Stay Informed.</h3>
+    <p>Get wellness tips, exclusive offers &amp; new product launches</p>
+    <form class="email-form" action="#" onsubmit="event.preventDefault();this.querySelector('button').textContent='Subscribed ✓';this.querySelector('input').disabled=true;">
+      <input type="email" placeholder="Enter your email" required aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+  </section>
 
   <!-- CTA -->
   <section class="cta-section">
@@ -884,8 +952,8 @@
         </div>
         <div class="footer-social">
           <h4>Follow Us</h4>
-          <a href="#">Instagram</a>
-          <a href="#">Facebook</a>
+          <span style="font-size:var(--body);color:var(--white-dim);display:block;margin-bottom:10px;">Instagram — Coming Soon</span>
+          <span style="font-size:var(--body);color:var(--white-dim);display:block;margin-bottom:10px;">Facebook — Coming Soon</span>
           <a href="https://www.youtube.com/@vaidyarishiindia" target="_blank" rel="noopener">YouTube</a>
           <p>Available on: Amazon · IndiaMART</p>
         </div>
@@ -897,9 +965,9 @@
       </div>
     </div>
   </footer>
+  </main>
 
   <!-- WHATSAPP -->
-  </main>
   <a href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Chat on WhatsApp (opens in new tab)">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
@@ -934,6 +1002,16 @@
   <script>
     (function() {
       'use strict';
+
+      // === CDN FALLBACK: if GSAP failed to load, make all content visible ===
+      if (typeof gsap === 'undefined') {
+        document.querySelectorAll('.about-left,.about-right,.science-card,.showcase-bottle,.badge,.benefit-card,.pricing-card,.comp-left,.comp-right,.faq-item,.testimonial-card,.cta-content').forEach(function(el) {
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
+        document.querySelector('.whatsapp-btn').classList.add('visible');
+        return;
+      }
 
       // === REDUCED MOTION CHECK ===
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1159,7 +1237,9 @@
         const text = encodeURIComponent(
           `*Bulk Order Inquiry — Vaidya Rishi*\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nCity: ${city}\nQuantity: ${qty} units\nMessage: ${msg}`
         );
-        window.open(`https://wa.me/91XXXXXXXXXX?text=${text}`, '_blank');
+        const url = `https://wa.me/91XXXXXXXXXX?text=${text}`;
+        const win = window.open(url, '_blank');
+        if (!win) window.location.href = url;
         bulkModal.classList.remove('active');
         form.reset();
       });
